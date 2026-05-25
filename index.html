@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nahid H4cks</title>
+
+<style>
+
+body{
+background:black;
+color:white;
+font-family:Arial;
+padding:20px;
+text-align:center;
+}
+
+.box{
+max-width:500px;
+margin:auto;
+border:2px solid #00aaff;
+padding:20px;
+border-radius:20px;
+box-shadow:0 0 20px #00aaff;
+}
+
+.logo{
+width:140px;
+height:140px;
+border-radius:50%;
+border:4px solid white;
+object-fit:cover;
+}
+
+.title{
+font-size:40px;
+margin-top:15px;
+color:#00aaff;
+font-weight:bold;
+text-shadow:0 0 10px #00aaff;
+}
+
+.btn{
+display:block;
+background:#00aaff;
+padding:16px;
+margin-top:15px;
+border-radius:12px;
+text-decoration:none;
+color:white;
+font-size:20px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.btn:hover{
+background:white;
+color:black;
+transform:scale(1.05);
+}
+
+</style>
+</head>
+<body>
+
+<div class="box">
+
+<img src="ic_launcher.jpg" class="logo">
+
+<div class="title">
+Nahid H4cks
+</div>
+
+<p>Welcome to Nahid H4cks My All File Download link 👇👇👇</p>
+
+<div id="links"></div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getDatabase,
+ref,
+onValue
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyDdKBnc7I1QIWIXgHKf0UBTV5HpemtJ1vk",
+authDomain: "dark-ns-panel-7a3ca.firebaseapp.com",
+databaseURL: "https://dark-ns-panel-7a3ca-default-rtdb.firebaseio.com",
+projectId: "dark-ns-panel-7a3ca",
+storageBucket: "dark-ns-panel-7a3ca.firebasestorage.app",
+messagingSenderId: "896723057776",
+appId: "1:896723057776:android:519c0561323b54d14408b5"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getDatabase(app);
+
+const linksRef = ref(db, "downloads");
+
+onValue(linksRef, (snapshot) => {
+
+const data = snapshot.val();
+
+const box = document.getElementById("links");
+
+box.innerHTML = "";
+
+for(let key in data){
+
+box.innerHTML += `
+<a href="${data[key].link}"
+target="_blank"
+class="btn">
+
+${data[key].name}
+
+</a>
+`;
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
